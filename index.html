@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Angel Baltazar González | Desarrollo Backend y Bases de Datos</title>
+<meta name="author" content="Luis Angel Baltazar González">
+<meta name="description" content="Perfil profesional de Luis Angel Baltazar González, estudiante de Ingeniería en Sistemas Computacionales en la Universidad Autónoma de Aguascalientes, orientado al desarrollo backend y a la administración de bases de datos.">
+<meta name="theme-color" content="#f6f6f3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luis Angel Baltazar González | Desarrollo Backend y Bases de Datos">
+<meta property="og:description" content="Responsable de backend en SoftwareSV. Java, Spring Boot y PostgreSQL. Aguascalientes, México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f6f3;
+    --ink:#1a1d21;
+    --muted:#6e7276;
+    --blue:#3873b3;
+    --blue-deep:#2a5687;
+    --rule:#e2e2dc;
+    --rail:170px;
+    --gap:34px;
+    --max:920px;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:16.5px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue-deep);text-decoration:none;border-bottom:1px solid rgba(56,115,179,.35)}
+  a:hover{border-bottom-color:var(--blue)}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,246,243,.88);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:56px}
+  .mark{font-family:var(--mono);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .mark b{color:var(--ink);font-weight:500}
+  .navlinks{display:flex;gap:20px;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+  .navlinks a{border-bottom:none;color:var(--muted)}
+  .navlinks a:hover{color:var(--blue-deep)}
+  @media (max-width:620px){.navlinks a.opt{display:none}}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:64px 0 40px}
+  .heroGrid{display:grid;grid-template-columns:1fr 132px;gap:40px;align-items:start}
+  h1{
+    margin:0;
+    font-weight:300;
+    font-size:clamp(2.1rem,6vw,3.15rem);
+    line-height:1.03;
+    letter-spacing:-.022em;
+  }
+  h1 .given{display:block;color:#a9a9a4}
+  h1 .family{display:block;color:var(--ink);font-weight:500}
+  .role{
+    margin:14px 0 0;
+    font-family:var(--mono);
+    font-size:13px;letter-spacing:.05em;
+    color:var(--muted);
+  }
+  .heroRule{height:2px;background:var(--blue);width:0;margin:26px 0 22px;max-width:180px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .heroRule.on{width:180px}
+  .lede{margin:0;max-width:52ch;font-size:1.06rem}
+  .photo{
+    width:132px;height:176px;object-fit:cover;display:block;
+    border:1px solid var(--blue);
+    padding:3px;background:#fff;
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .btn{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
+    padding:9px 15px;border:1px solid var(--rule);background:#fff;color:var(--ink);
+    border-bottom:1px solid var(--rule);transition:border-color .18s,color .18s;
+  }
+  .btn:hover{border-color:var(--blue);color:var(--blue-deep)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+  @media (max-width:640px){
+    .heroGrid{grid-template-columns:1fr;gap:22px}
+    .photo{width:96px;height:128px;order:-1}
+    header.hero{padding:36px 0 26px}
+    .mark{font-size:11px;letter-spacing:.06em}
+    .topbar .wrap{gap:12px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:38px 0 4px}
+  .sechead{display:grid;grid-template-columns:var(--rail) 1fr;gap:var(--gap);align-items:center;margin-bottom:20px}
+  .sechead .bar{height:2px;background:var(--blue);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .sechead.on .bar{width:100%}
+  .sechead h2{
+    margin:0;font-weight:400;font-size:1.32rem;color:var(--blue-deep);
+    letter-spacing:-.01em;
+  }
+
+  .row{display:grid;grid-template-columns:var(--rail) 1fr;gap:var(--gap);padding:0 0 26px}
+  .when{
+    font-family:var(--mono);font-size:11.5px;line-height:1.55;
+    text-align:right;color:var(--muted);padding-top:5px;letter-spacing:.02em;
+  }
+  .when span{display:block}
+  .what h3{margin:0 0 3px;font-weight:600;font-size:1.02rem;letter-spacing:-.005em}
+  .what .org{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .what .org em{font-style:italic}
+  .what p{margin:0 0 9px}
+  .what p:last-child{margin-bottom:0}
+
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{position:relative;padding-left:17px;margin-bottom:9px}
+  ul.plain li:last-child{margin-bottom:0}
+  ul.plain li::before{
+    content:"";position:absolute;left:0;top:.72em;
+    width:6px;height:1px;background:var(--blue);
+  }
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{
+    font-family:var(--mono);font-size:11px;letter-spacing:.03em;
+    color:var(--muted);border:1px solid var(--rule);background:#fff;
+    padding:3px 8px;
+  }
+
+  .skillrow .when{text-transform:none}
+
+  @media (max-width:700px){
+    :root{--gap:0px}
+    .sechead,.row{grid-template-columns:1fr;gap:0}
+    .sechead .bar{display:none}
+    .sechead{margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+    .when{text-align:left;padding:0 0 6px}
+    .when span{display:inline}
+    .when span+span::before{content:" "}
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;
+    border-top:1px solid var(--rule);padding-top:26px;margin-top:20px;
+  }
+  .contact .label{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  footer{padding:38px 0 54px;color:var(--muted);font-family:var(--mono);font-size:11.5px;letter-spacing:.03em}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .heroRule,.sechead .bar{transition:none}
+    .heroRule{width:180px}
+    .sechead .bar{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="mark">L. <b>Baltazar González</b></div>
+    <nav class="navlinks">
+      <a href="#experiencia">Experiencia</a>
+      <a href="#proyectos" class="opt">Proyectos</a>
+      <a href="#habilidades" class="opt">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="heroGrid">
+      <div>
+        <h1>
+          <span class="given">Luis Angel</span>
+          <span class="family">Baltazar González</span>
+        </h1>
+        <p class="role">Desarrollo backend · Bases de datos</p>
+        <div class="heroRule" id="heroRule"></div>
+        <p class="lede">
+          Estudiante de séptimo semestre de Ingeniería en Sistemas Computacionales en la
+          Universidad Autónoma de Aguascalientes. Actualmente responsable del backend de
+          SoftwareSV, donde desarrollo la API en Java con Spring Boot y administro la base
+          de datos en PostgreSQL. Busco empleo y prácticas profesionales en backend y bases de datos.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="CV-Luis-Angel-Baltazar-Gonzalez.pdf">Descargar CV (PDF)</a>
+          <a class="btn" href="https://github.com/LuisAngelBaltazarGlz" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="mailto:luisangelbaltazarwrk@gmail.com">Escribirme</a>
+        </div>
+      </div>
+      <img class="photo" src="foto.jpg" alt="Luis Angel Baltazar González">
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Experiencia ===== -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sechead"><div class="bar"></div><h2>Experiencia en desarrollo</h2></div>
+
+      <div class="row">
+        <div class="when"><span>2025 —</span><span>Actualidad</span></div>
+        <div class="what">
+          <h3>Responsable de backend</h3>
+          <p class="org">SoftwareSV — plataforma de gestión de calidad y operaciones industriales</p>
+          <ul class="plain">
+            <li>Desarrollo y mantengo el backend en Java con Spring Boot, incluyendo la API REST que consume la aplicación web.</li>
+            <li>Diseño y administro la base de datos en PostgreSQL: modelado relacional, definición de entidades y relaciones, y consultas del sistema.</li>
+            <li>El sistema sustituye la elaboración manual de reportes del supervisor de operaciones, permite consultar estadísticas en tiempo real y reduce el tiempo de detección de errores en la línea de producción.</li>
+            <li>Arquitectura multi-tenant desplegada en contenedores con Docker Compose y nginx como proxy inverso.</li>
+            <li>Diagnóstico y resolución de problemas de autenticación, persistencia de sesión, configuración de entornos y integración entre frontend y backend.</li>
+            <li>Trabajo en un equipo de cuatro personas por sprints, con historias de usuario y control de versiones en Git.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span>
+            <span class="tag">API REST</span><span class="tag">Docker</span><span class="tag">nginx</span><span class="tag">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Proyectos ===== -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sechead"><div class="bar"></div><h2>Proyectos seleccionados</h2></div>
+
+      <div class="row">
+        <div class="when"><span>2025</span></div>
+        <div class="what">
+          <h3>Sistema distribuido de procesamiento de datos</h3>
+          <p class="org">Proyecto académico · <em>Universidad Autónoma de Aguascalientes</em></p>
+          <ul class="plain">
+            <li>Sistema de procesamiento distribuido con Apache Kafka y Apache Spark, ejecutado sobre tres máquinas físicas conectadas mediante una VPN.</li>
+            <li>Configuración de la comunicación entre nodos y resolución de los problemas de conectividad y despliegue del clúster.</li>
+          </ul>
+          <div class="tags"><span class="tag">Apache Kafka</span><span class="tag">Apache Spark</span><span class="tag">Linux</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when"><span>2025</span></div>
+        <div class="what">
+          <h3>Diseño de bases de datos relacionales</h3>
+          <p class="org">Proyectos académicos · <em>Universidad Autónoma de Aguascalientes</em></p>
+          <ul class="plain">
+            <li>Esquemas de base de datos para distintos casos de negocio: una aplicación de entregas a domicilio, una lavandería y una asociación de pesca deportiva.</li>
+            <li>Diagramas entidad-relación, normalización hasta tercera forma normal y generación de los scripts DDL en MySQL y PostgreSQL.</li>
+          </ul>
+          <div class="tags"><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Modelado E-R</span><span class="tag">SQL</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when"><span>2024</span></div>
+        <div class="what">
+          <h3>Plataforma web de comercio electrónico</h3>
+          <p class="org">Proyecto académico · <em>Universidad Autónoma de Aguascalientes</em></p>
+          <ul class="plain">
+            <li>Sitio web para la venta de botellas, con catálogo de productos y gestión de pedidos.</li>
+            <li>Interfaz construida con Angular y servidor con Node.js y JavaScript.</li>
+            <li>Coordinación del equipo de trabajo y distribución de tareas durante el desarrollo.</li>
+          </ul>
+          <div class="tags"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">JavaScript</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Liderazgo ===== -->
+  <section id="liderazgo">
+    <div class="wrap">
+      <div class="sechead"><div class="bar"></div><h2>Liderazgo académico</h2></div>
+      <div class="row">
+        <div class="when"><span>2024 —</span><span>Actualidad</span></div>
+        <div class="what">
+          <h3>Jefe de proyecto</h3>
+          <p class="org">Proyectos académicos · <em>Universidad Autónoma de Aguascalientes</em></p>
+          <ul class="plain">
+            <li>Coordinación de equipos de desarrollo en proyectos de asignatura, con distribución de tareas y seguimiento de entregas.</li>
+            <li>Elaboración y revisión de documentación técnica: alcance, requerimientos funcionales y no funcionales, diagramas BPMN, modelos entidad-relación y diagramas de clases.</li>
+            <li>Preparación y presentación de avances ante el equipo docente.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Habilidades ===== -->
+  <section id="habilidades">
+    <div class="wrap">
+      <div class="sechead"><div class="bar"></div><h2>Habilidades técnicas</h2></div>
+
+      <div class="row skillrow">
+        <div class="when"><span>Lenguajes</span></div>
+        <div class="what"><p>Java, C#, C++, JavaScript, TypeScript y SQL.</p></div>
+      </div>
+      <div class="row skillrow">
+        <div class="when"><span>Backend</span></div>
+        <div class="what"><p>Spring Boot, Node.js, desarrollo de APIs REST y arquitectura en capas.</p></div>
+      </div>
+      <div class="row skillrow">
+        <div class="when"><span>Bases de datos</span></div>
+        <div class="what"><p>PostgreSQL, MySQL, diseño relacional, normalización, modelado entidad-relación y consultas SQL.</p></div>
+      </div>
+      <div class="row skillrow">
+        <div class="when"><span>Frontend</span></div>
+        <div class="what"><p>Angular, React, HTML5 y CSS3.</p></div>
+      </div>
+      <div class="row skillrow">
+        <div class="when"><span>Herramientas</span></div>
+        <div class="what"><p>Git, GitHub, Docker y Docker Compose, nginx, Linux, Windows y Visual Studio Code.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Formación ===== -->
+  <section id="formacion">
+    <div class="wrap">
+      <div class="sechead"><div class="bar"></div><h2>Formación e idiomas</h2></div>
+
+      <div class="row">
+        <div class="when"><span>2023 —</span><span>Actualidad</span></div>
+        <div class="what">
+          <h3>Ingeniería en Sistemas Computacionales</h3>
+          <p class="org">Universidad Autónoma de Aguascalientes · Aguascalientes, México</p>
+          <p>Séptimo semestre en curso.</p>
+        </div>
+      </div>
+
+      <div class="row skillrow">
+        <div class="when"><span>Idiomas</span></div>
+        <div class="what">
+          <p>Español nativo. Inglés B2 — Cambridge English: First (FCE), 2020.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contacto ===== -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="sechead"><div class="bar"></div><h2>Contacto</h2></div>
+      <div class="contact">
+        <div>
+          <div class="label">Correo</div>
+          <a href="mailto:luisangelbaltazarwrk@gmail.com">luisangelbaltazarwrk@gmail.com</a>
+        </div>
+        <div>
+          <div class="label">Teléfono</div>
+          <a href="tel:+524493215484">(+52) 449 321 5484</a>
+        </div>
+        <div>
+          <div class="label">GitHub</div>
+          <a href="https://github.com/LuisAngelBaltazarGlz" target="_blank" rel="noopener">LuisAngelBaltazarGlz</a>
+        </div>
+        <div>
+          <div class="label">Ubicación</div>
+          Aguascalientes, Ags., México
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Luis Angel Baltazar González · Aguascalientes, México</div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rule = document.getElementById("heroRule");
+  if (reduce) {
+    rule.classList.add("on");
+    document.querySelectorAll(".sechead").forEach(function(e){ e.classList.add("on"); });
+    return;
+  }
+  requestAnimationFrame(function(){ setTimeout(function(){ rule.classList.add("on"); }, 120); });
+
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".sechead").forEach(function(e){ e.classList.add("on"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("on"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
+  document.querySelectorAll(".sechead").forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
